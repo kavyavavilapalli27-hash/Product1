@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+
+    <style>
+        body{
+            margin:0;
+            font-family:Arial,sans-serif;
+            background:#004170;
+            text-align:center;
+        }
+
+
+
+        #search{
+            width:350px;
+            padding:12px;
+            border:none;
+            border-radius:5px;
+            margin-top:20px;
+        }
+
+        #container{
+            display:grid;
+            grid-template-columns:repeat(2,300px);
+            justify-content:center;
+            gap:25px;
+            margin-top:60px;
+        }
+
+        .category{
+            background:white;
+            padding:40px;
+            border-radius:10px;
+            cursor:pointer;
+            font-size:22px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .category:hover{
+            background:#e5e7eb;
+            transform:scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+<input
+type="text"
+id="search"
+placeholder="Search Categories..."
+>
+
+<div id="container">
+
+    <div class="category"
+         onclick="window.open('beauty.html','_blank')">
+         Beauty Products
+    </div>
+
+    <div class="category"
+         onclick="window.open('clothes.html','_blank')">
+         Clothes
+    </div>
+
+    <div class="category"
+         onclick="window.open('kitchen.html','_blank')">
+         Kitchen Items
+    </div>
+
+    <div class="category"
+         onclick="window.open('toys.html','_blank')">
+         Toys
+    </div>
+
+</div>
+
+<script>
+
+document.getElementById("search")
+.addEventListener("input", function(){
+
+    let value =
+    this.value.toLowerCase();
+
+    let categories =
+    document.querySelectorAll(".category");
+
+    categories.forEach(category=>{
+
+        if(
+            category.textContent
+            .toLowerCase()
+            .includes(value)
+        ){
+            category.style.display="block";
+        }
+        else{
+            category.style.display="none";
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

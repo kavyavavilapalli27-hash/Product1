@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body
+{
+    background:#f1f1f1;
+    font-family:Arial;
+}
+.product-details
+{
+    width:500px;
+    margin:50px auto;
+    background:white;
+    padding:25px;
+    text-align:center;
+    border:2px solid pink;
+    border-radius:15px;
+}
+
+.image
+{
+    width:300px;
+    height:300px;
+}
+.title
+{
+    color:#be185d;
+    font-size:25px;
+    font-weight:bold;
+}
+.price
+{
+    color:#be185d;
+    font-size:22px;
+    font-weight:bold;
+}
+button
+{
+    padding:10px 20px;
+    background:pink;
+    border:none;
+    border-radius:10px;
+}
+</style>
+</head>
+<body>
+<div class="product-details" id="details"></div>
+<script>
+async function getProduct()
+{
+    let id = new URLSearchParams(window.location.search).get("id");
+    let response = await fetch(
+        "https://dummyjson.com/products/" + id
+    );
+    
+    let product = await response.json();
+    document.getElementById("details").innerHTML = `
+        <img class="image" src="${product.thumbnail}">
+        <div class="title">
+            ${product.title}
+        </div>
+        <p>
+            ${product.description}
+        </p>
+        <div class="price">
+            $${product.price}
+        </div>
+        <p>
+             Rating: ${product.rating}
+        </p>
+        <button>
+            ADD TO CART
+        </button>
+    `;
+}
+getProduct();
+</script>
+</body>
+</html>
